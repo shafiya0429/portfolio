@@ -496,23 +496,12 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedSkill, setSelectedSkill] = useState("");
 
-  const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem("portfolio-theme") !== "light";
-  });
-
-  useEffect(() => {
-    const theme = darkMode ? "dark" : "light";
-
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("portfolio-theme", theme);
-  }, [darkMode]);
+  // Keep your remaining portfolio code here
 
   const nav = [
     "About",
     "Skills",
     "Projects",
-    "Achievements",
-    "GitHub",
     "Certifications",
     "Education",
     "Contact"
@@ -556,15 +545,7 @@ function App() {
           ))}
         </nav>
 
-        <button
-          type="button"
-          className="theme-toggle"
-          onClick={() => setDarkMode(!darkMode)}
-          aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-          title={darkMode ? "Light Mode" : "Dark Mode"}
-        >
-          {darkMode ? <Sun size={19} /> : <Moon size={19} />}
-        </button>
+        
 
         <a className="button button-small button-outline top-cta" href="#contact">
           <Mail size={15} />
